@@ -95,3 +95,26 @@ EXCEPT
 SELECT EmployeeID, EmployeeName, City
 FROM Employees_2025;
 
+
+
+---- TEMPORARY TABLE -----
+
+---> temp table are available as long as the session that they're created in is active.
+---> temp tables are only available in the session that they're created in.
+
+
+create table #students
+( id int,
+	name char(30),
+	class char(20)
+)
+
+select  * from #students
+
+insert into #students values(1,'A','X')
+
+
+select * from #students
+
+select * into students_permanent from #students
+
