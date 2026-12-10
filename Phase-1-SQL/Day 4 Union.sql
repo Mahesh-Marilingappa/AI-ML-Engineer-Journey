@@ -113,7 +113,7 @@ select  * from #students
 
 insert into #students values(1,'A','X')
 
-
+ 
 select * from #students
 
 select * into students_permanent from #students
