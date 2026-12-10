@@ -1,0 +1,71 @@
+-- Day 4 UNION
+
+-- Definition: UNION combines the results of two or more SELECT statements into one result set and removes duplicate rows.
+
+
+CREATE TABLE Employees_2024
+(
+    EmployeeID INT,
+    EmployeeName VARCHAR(50),
+    City VARCHAR(50)
+);
+
+CREATE TABLE Employees_2025
+(
+    EmployeeID INT,
+    EmployeeName VARCHAR(50),
+    City VARCHAR(50)
+);
+
+INSERT INTO Employees_2024
+VALUES
+(1, 'John', 'Bengaluru'),
+(2, 'David', 'Hyderabad'),
+(3, 'Priya', 'Mumbai');
+
+INSERT INTO Employees_2025
+VALUES
+(4, 'Arun', 'Chennai'),
+(5, 'Sneha', 'Bengaluru'),
+(3, 'Priya', 'Mumbai');
+
+SELECT * FROM Employees_2024;
+
+SELECT * FROM Employees_2025;
+
+SELECT EmployeeName, City
+FROM Employees_2024
+
+UNION
+
+SELECT EmployeeName, City
+FROM Employees_2025;
+
+
+--- UNION ALL
+--- UNION ALL also combines results from multiple SELECT statements, but it keeps duplicate rows.
+
+SELECT EmployeeID, EmployeeName, City
+FROM Employees_2024
+
+UNION ALL
+
+SELECT EmployeeID, EmployeeName, City
+FROM Employees_2025;
+
+-- Feature	UNION	UNION ALL
+-- Combines results	Yes	Yes
+-- Removes duplicates	Yes	No
+-- Keeps duplicate rows	No	Yes
+-- Performance	Usually slower	Usually faster
+-- Typical use	Get distinct results	Preserve all records
+
+
+-- Can we use different column names? Yes! The column names in the final result are taken from the first SELECT statement.
+SELECT EmployeeName AS Name
+FROM Employees_2024
+
+UNION
+
+SELECT EmployeeName AS StaffName
+FROM Employees_2025;
